@@ -14,10 +14,10 @@ import org.springframework.web.bind.annotation.ResponseBody;
 @Controller
 public class PasswordController {
 
-    // 🔹 Store saved app-passwords in memory
+
     private List<SavedPassword> savedPasswords = new ArrayList<>();
 
-    // 🔹 Common unsafe passwords (blacklist)
+    
     private static final List<String> COMMON_PASSWORDS = List.of(
             "123456", "password", "12345678", "qwerty", "abc123",
             "111111", "123123", "letmein", "welcome", "admin"
@@ -29,21 +29,19 @@ public class PasswordController {
         return "index";
     }
 
-    // ✅ Check password strength (Ajax)
     @PostMapping("/check")
     @ResponseBody
     public String checkPassword(@RequestParam("password") String password) {
         return checkStrength(password);
     }
 
-    // ✅ Random password generator (default 12)
     @GetMapping("/generate")
     @ResponseBody
     public String generatePassword() {
         return generateRandomPassword(12);
     }
 
-    // ✅ Custom password generator
+
     @GetMapping("/generateCustom")
     @ResponseBody
     public String generateCustomPassword(@RequestParam int length,
@@ -58,7 +56,7 @@ public class PasswordController {
         if (special) chars += "!@#$%^&*()-+=<>?";
 
         if (chars.isEmpty()) {
-            return "⚠ Please select at least one character type!";
+            return "Please select at least one character type!";
         }
 
         SecureRandom random = new SecureRandom();
@@ -70,7 +68,6 @@ public class PasswordController {
         return password.toString();
     }
 
-    // ✅ Save generated password for an app (no need to type again)
     @PostMapping("/savePassword")
     public String savePassword(@RequestParam String app,
                                @RequestParam String password,
@@ -80,14 +77,13 @@ public class PasswordController {
         return "index";
     }
 
-    // 🔹 Password strength logic
     private String checkStrength(String password) {
         List<String> requirements = new ArrayList<>();
         int strengthPoints = 0;
 
-        // 🚨 Blacklist check
+       
         if (COMMON_PASSWORDS.contains(password.toLowerCase())) {
-            return "❌ This password is too common and unsafe.";
+            return "This password is too common and unsafe.";
         }
 
         if (password.length() >= 8) strengthPoints++;
@@ -120,12 +116,12 @@ public class PasswordController {
                 result.append(" - ").append(req).append("<br/>");
             }
         } else {
-            result.append("✅ All requirements met!");
+            result.append("All requirements met!");
         }
         return result.toString();
     }
 
-    // 🔹 Helper for random passwords
+
     private String generateRandomPassword(int length) {
         String chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()-+=<>?";
         SecureRandom random = new SecureRandom();
@@ -137,7 +133,7 @@ public class PasswordController {
     }
 }
 
-// ✅ Helper class
+
 class SavedPassword {
     private String app;
     private String password;
